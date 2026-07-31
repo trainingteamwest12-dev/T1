@@ -760,10 +760,39 @@ function copyTxt(){
   else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('Pitch copied');}
 }
 function savePDF(){
-  toast('Saving PDF...');
+  toast('Preparing PDF...');
+  // Temporarily show all panes so full content is captured
+  var allPanes=document.querySelectorAll('.pane');
+  var prevDisplay=[];
+  allPanes.forEach(function(p,i){
+    prevDisplay[i]=p.style.display;
+    p.style.display='block';
+  });
+  // Also make sure output is visible
+  var out=document.getElementById('output');
+  var outPrev=out.style.display;
+  out.style.display='block';
+
   var el=document.getElementById('main-wrap');
-  var opt={margin:.5,filename:'Berger_Pitch_'+(G.dealerName||G.compDealerName||'Proposal')+'.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'in',format:'a4',orientation:'portrait'}};
-  html2pdf().set(opt).from(el).save().then(function(){toast('PDF saved to your device');});
+  var filename='Berger_Pitch_'+(G.dealerName||G.compDealerName||'Proposal').replace(/\s+/g,'_')+'.pdf';
+  var opt={
+    margin:[0.4,0.4,0.4,0.4],
+    filename:filename,
+    image:{type:'jpeg',quality:0.98},
+    html2canvas:{scale:2,useCORS:true,scrollY:0,windowWidth:500},
+    jsPDF:{unit:'in',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['avoid-all','css','legacy']}
+  };
+  html2pdf().set(opt).from(el).save().then(function(){
+    // Restore original pane visibility
+    allPanes.forEach(function(p,i){p.style.display=prevDisplay[i];});
+    out.style.display=outPrev;
+    toast('PDF saved to your device');
+  }).catch(function(){
+    allPanes.forEach(function(p,i){p.style.display=prevDisplay[i];});
+    out.style.display=outPrev;
+    toast('PDF save failed — try again');
+  });
 }
 
 /* ---- ADC CALCULATE ---- */
