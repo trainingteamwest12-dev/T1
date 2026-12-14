@@ -679,6 +679,22 @@ function onDtypeChange(){
   var labels={cement:'Monthly cement sales (tons)',tile:'Monthly tile sales (boxes)',steel:'Monthly steel sales (tons)',pipe:'Monthly pipe sales (meters)',plywood:'Monthly plywood sales (sheets)'};
   document.getElementById('vol-label').textContent=labels[t];
   document.getElementById('pipe-mkt-wrap').style.display=t==='pipe'?'block':'none';
+  document.getElementById('cement-role-wrap').style.display=t==='cement'?'block':'none';
+  if(t!=='cement'){
+    document.getElementById('cement-dist-alert').style.display='none';
+  } else {
+    onCementRoleChange();
+  }
+}
+function onCementRoleChange(){
+  var role=document.getElementById('cement-role').value;
+  var alertBox=document.getElementById('cement-dist-alert');
+  if(role==='distributor'){
+    alertBox.style.display='block';
+    alert('Action Required: Please map this counter in the BPIL app and raise/share the lead with the Distribution Team.');
+  } else {
+    alertBox.style.display='none';
+  }
 }
 
 function onBrandChange(){
