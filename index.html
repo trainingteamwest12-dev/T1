@@ -195,6 +195,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             <option value="0.40">Mainly agricultural / rural (40%)</option>
           </select>
         </div>
+                <!-- Cement dealer sub-type — shown only for cement -->
+        <div class="field" id="cement-role-wrap" style="display:block;">
+          <label>Cement dealer role</label>
+          <select id="cement-role" onchange="onCementRoleChange()">
+            <option value="retailer" selected>Retailer</option>
+            <option value="distributor">Distributor</option>
+          </select>
+        </div>
+        <div id="cement-dist-alert" style="display:none; background:#fff3cd; border:1px solid #ffeeba; color:#856404; padding:10px 12px; border-radius:8px; font-size:12px; margin-bottom:12px; line-height:1.5;">
+          <strong>Action Required:</strong> Please map this counter in the <strong>BPIL app</strong> and raise/share the lead with the <strong>Distribution Team</strong>.
+        </div>
+
         <div class="row2">
           <div class="field"><label>Store size</label>
             <select id="dsize">
@@ -292,7 +304,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="mccard"><div class="mclabel" id="area-label">Carpet area (est.)</div><div class="mcval" id="m-sqft">&#8212;</div><div class="mcsub">sq ft / month</div></div>
         </div>
         <div class="potcard"><div class="pottitle" id="pot1-title">New construction — paint potential</div><div class="potval" id="m-np">&#8212;</div><div class="potnote" id="m-npn">&#8212;</div></div>
-        <div class="potcard" id="repaint-card"><div class="pottitle">Repainting market potential</div><div class="potval" id="m-rp">&#8212;</div><div class="potnote" id="repaint-note">25% of new construction potential</div></div>
+        <div class="potcard" id="repaint-card"><div class="pottitle">Existing repainting business potential</div><div class="potval" id="m-rp">&#8212;</div><div class="potnote" id="repaint-note">25% of new construction potential</div></div>
         <div class="totalcard"><div class="totallabel" id="total-label">Total paint business potential / month</div><div class="totalval" id="m-tot">&#8212;</div><div class="totalnote" id="total-note">New construction + repainting combined</div></div>
         <div class="anncard"><div class="annlabel">Annual paint business opportunity</div><div class="annval" id="m-ann">&#8212;</div><div class="annnote">Monthly total x 12 months</div></div>
         <!-- EARNINGS HIGHLIGHT -->
